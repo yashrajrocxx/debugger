@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yashraj | Depth & Responsibility</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Outfit", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+            colors: {
+              stone: {
+                50: "#fafaf9",
+                100: "#f5f5f4",
+                200: "#e7e5e4",
+                800: "#292524",
+                900: "#1c1917",
+              },
+              // Using a slightly deeper Slate/Teal accent for "Depth/Psychology" feel
+              depth: "#475569",
+              slate: "#334155",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .fade-in-section {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        will-change: opacity, visibility;
+      }
+      .fade-in-section.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #475569;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-depth selection:text-white"
+  >
+    <!-- Navigation -->
+    <nav
+      class="fixed w-full z-50 bg-stone-50/90 backdrop-blur-md border-b border-stone-200 transition-all duration-300"
+      id="navbar"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <div class="flex-shrink-0 flex items-center">
+            <span
+              class="font-serif text-2xl font-semibold tracking-wide text-stone-900"
+              >Yashraj.</span
+            >
+          </div>
+          <div class="hidden md:flex space-x-8">
+            <a
+              href="#about"
+              class="text-stone-600 hover:text-depth transition-colors text-sm uppercase tracking-wider font-medium"
+              >Early Years</a
+            >
+            <a
+              href="#character"
+              class="text-stone-600 hover:text-depth transition-colors text-sm uppercase tracking-wider font-medium"
+              >Character</a
+            >
+            <a
+              href="#analysis"
+              class="text-stone-600 hover:text-depth transition-colors text-sm uppercase tracking-wider font-medium"
+              >Analysis</a
+            >
+            <a
+              href="#trajectory"
+              class="text-stone-600 hover:text-depth transition-colors text-sm uppercase tracking-wider font-medium"
+              >Trajectory</a
+            >
+          </div>
+          <!-- Mobile menu button -->
+          <div class="md:hidden flex items-center">
+            <button
+              id="mobile-menu-btn"
+              class="text-stone-600 hover:text-stone-900 focus:outline-none"
+            >
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-stone-50 border-b border-stone-200"
+      >
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <a
+            href="#about"
+            class="block px-3 py-2 text-stone-600 hover:text-depth hover:bg-stone-100 rounded-md"
+            >Early Years</a
+          >
+          <a
+            href="#character"
+            class="block px-3 py-2 text-stone-600 hover:text-depth hover:bg-stone-100 rounded-md"
+            >Character</a
+          >
+          <a
+            href="#analysis"
+            class="block px-3 py-2 text-stone-600 hover:text-depth hover:bg-stone-100 rounded-md"
+            >Analysis</a
+          >
+          <a
+            href="#trajectory"
+            class="block px-3 py-2 text-stone-600 hover:text-depth hover:bg-stone-100 rounded-md"
+            >Trajectory</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+      class="relative min-h-screen flex items-center justify-center bg-stone-100 overflow-hidden"
+    >
+      <div class="absolute inset-0 z-0 opacity-10">
+        <!-- Geometric pattern representing structure/systems -->
+        <svg
+          class="h-full w-full"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          <rect
+            x="0"
+            y="0"
+            width="100"
+            height="100"
+            fill="none"
+            stroke="#475569"
+            stroke-width="0.5"
+          />
+          <line
+            x1="0"
+            y1="100"
+            x2="100"
+            y2="0"
+            stroke="#475569"
+            stroke-width="0.5"
+          />
+        </svg>
+      </div>
+
+      <div
+        class="relative z-10 max-w-4xl mx-auto px-4 text-center fade-in-section is-visible"
+      >
+        <span
+          class="block text-depth font-medium tracking-[0.2em] uppercase mb-4"
+          >The Observer</span
+        >
+        <h1
+          class="font-serif text-5xl md:text-7xl font-bold text-stone-900 mb-6 leading-tight"
+        >
+          Awareness.<br />Depth.<br />Responsibility.
+        </h1>
+        <p
+          class="mt-4 text-xl text-stone-600 max-w-2xl mx-auto leading-relaxed"
+        >
+          Yashraj is someone who learned early that depth is not a burden — it
+          is responsibility.
+        </p>
+        <div class="mt-10">
+          <a
+            href="#about"
+            class="inline-flex items-center justify-center px-8 py-3 border border-stone-800 text-base font-medium rounded-full text-stone-800 hover:bg-stone-800 hover:text-white transition-all duration-300"
+          >
+            Read Biography
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Origins / Early Life -->
+    <section id="about" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div class="fade-in-section">
+            <div class="relative sticky top-24">
+              <!-- Abstract Image Placeholder representing Psychology/Mind -->
+              <div
+                class="aspect-[4/5] bg-stone-200 rounded-lg overflow-hidden relative"
+              >
+                <div
+                  class="absolute inset-0 bg-stone-300 flex items-center justify-center text-stone-400"
+                >
+                  <i
+                    data-lucide="brain-circuit"
+                    class="w-16 h-16 opacity-50"
+                  ></i>
+                </div>
+                <!-- Decorative elements -->
+                <div
+                  class="absolute -top-6 -left-6 w-32 h-32 bg-depth/20 rounded-full blur-2xl"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="fade-in-section space-y-8">
+            <div>
+              <h2 class="font-serif text-3xl text-stone-900 mb-4">
+                A Mind That Never Sat Still
+              </h2>
+              <p class="text-lg text-stone-600 leading-relaxed">
+                Yashraj was not a silent child. From the earliest years, his
+                mind was curious and unusually alert. While others adapted to
+                the world easily, he questioned it. Growing up, instability at
+                home made him attentive earlier than most. Conflict and unspoken
+                rules shaped a child who learned to read atmospheres rather than
+                rely on comfort.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-serif text-2xl text-stone-900 mb-3">
+                Awareness Without Language
+              </h3>
+              <p class="text-stone-600 leading-relaxed">
+                In his teenage years, he was controlled and observant. While
+                others distracted themselves, he watched. His mind constantly
+                searched for meaning—questioning why loyalty fails and why
+                comfort dominates conscience. He didn’t yet know what to do with
+                these questions, but they never left him.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-serif text-2xl text-stone-900 mb-3">
+                Depth Meets Reality
+              </h3>
+              <p class="text-stone-600 leading-relaxed">
+                In his early twenties, reality tested him through emotional
+                abandonment and unreturned loyalty. Where many would collapse or
+                become resentful, Yashraj analyzed. He learned restraint instead
+                of bitterness. This was when his overthinking transformed into
+                <span class="text-stone-900 font-semibold">awareness</span>, and
+                awareness into
+                <span class="text-stone-900 font-semibold">control</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Character & Philosophy -->
+    <section id="character" class="py-24 bg-stone-50">
+      <div
+        class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-section"
+      >
+        <i
+          data-lucide="scale"
+          class="w-12 h-12 mx-auto text-depth mb-6 opacity-50"
+        ></i>
+        <h2
+          class="font-serif text-3xl md:text-5xl text-stone-900 leading-tight mb-8"
+        >
+          “What is right matters more than what is easy.”
+        </h2>
+        <p class="text-xl text-stone-500 font-light mb-16">
+          Core Life Philosophy
+        </p>
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8"
+      >
+        <!-- Card 1: Core Character -->
+        <div
+          class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow fade-in-section"
+        >
+          <div
+            class="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center mb-6 text-depth"
+          >
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-stone-900 mb-3">Core Character</h3>
+          <p class="text-stone-600">
+            Defined by high independence, a strong moral compass, and deep but
+            regulated emotional capacity. He does not move unless something
+            makes logical and ethical sense.
+          </p>
+        </div>
+        <!-- Card 2: Solitude -->
+        <div
+          class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow fade-in-section"
+          style="transition-delay: 100ms"
+        >
+          <div
+            class="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center mb-6 text-depth"
+          >
+            <i data-lucide="eye" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-stone-900 mb-3">
+            Relationship With Solitude
+          </h3>
+          <p class="text-stone-600">
+            Boredom signals unused potential. When alone, he engages in research
+            and observation. He does not seek distraction; he seeks engagement
+            and internal clarity.
+          </p>
+        </div>
+        <!-- Card 3: Work & Direction -->
+        <div
+          class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow fade-in-section"
+          style="transition-delay: 200ms"
+        >
+          <div
+            class="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center mb-6 text-depth"
+          >
+            <i data-lucide="network" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-stone-900 mb-3">
+            Creation & Direction
+          </h3>
+          <p class="text-stone-600">
+            Naturally drawn to psychology, systems thinking, and education
+            reform. He is built to design, structure, and teach—using technology
+            as a tool, not an identity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analysis: Strengths & Growth -->
+    <section id="analysis" class="py-24 bg-stone-900 text-stone-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 fade-in-section">
+          <h2 class="font-serif text-3xl text-white">The Analysis</h2>
+          <div class="h-1 w-20 bg-depth mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <!-- Strengths -->
+          <div class="fade-in-section">
+            <h3 class="text-xl font-bold text-depth mb-6 flex items-center">
+              <i data-lucide="check-circle" class="w-5 h-5 mr-2"></i> Strengths
+            </h3>
+            <ul class="space-y-4">
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-600 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-300"
+                  >Exceptional pattern recognition.</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-600 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-300"
+                  >Emotional regulation developed through experience.</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-600 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-300"
+                  >Independent decision-making & critical thinking.</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-600 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-300"
+                  >Low susceptibility to dopamine manipulation.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Growth Areas -->
+          <div class="fade-in-section">
+            <h3 class="text-xl font-bold text-stone-400 mb-6 flex items-center">
+              <i data-lucide="arrow-up-circle" class="w-5 h-5 mr-2"></i> Growth
+              Areas
+            </h3>
+            <ul class="space-y-4">
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-700 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-400"
+                  >Needs structured engagement when alone.</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-700 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-400"
+                  >Channeling curiosity into creation rather than endless
+                  analysis.</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-700 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-400"
+                  >Placing boundaries on emotional over-investment.</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-700 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-400"
+                  >Requires meaningful routines instead of passive
+                  consumption.</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trajectory / Future -->
+    <section id="trajectory" class="py-24 bg-white relative overflow-hidden">
+      <!-- Decor -->
+      <div
+        class="absolute top-0 right-0 w-64 h-64 bg-stone-100 rounded-bl-full -z-10"
+      ></div>
+
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="fade-in-section">
+          <h2 class="font-serif text-4xl text-stone-900 mb-8">
+            The Current Phase: Integration
+          </h2>
+          <p class="text-lg text-stone-600 mb-6">
+            Yashraj is in a transition phase where overthinking has ended and
+            awareness has stabilized. His identity is consolidating, and output
+            is the next step. This is not confusion; it is integration.
+          </p>
+        </div>
+
+        <div
+          class="bg-stone-50 border border-stone-200 rounded-2xl p-8 fade-in-section mt-12"
+        >
+          <h3 class="font-serif text-2xl text-stone-900 mb-4">
+            Future Trajectory
+          </h3>
+          <p class="text-stone-600 mb-6">
+            If aligned correctly, Yashraj’s path bends toward:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex items-center p-3 bg-white rounded-lg shadow-sm">
+              <i data-lucide="layout-grid" class="w-5 h-5 text-depth mr-3"></i>
+              <span class="text-sm font-medium">Building frameworks</span>
+            </div>
+            <div class="flex items-center p-3 bg-white rounded-lg shadow-sm">
+              <i data-lucide="compass" class="w-5 h-5 text-depth mr-3"></i>
+              <span class="text-sm font-medium"
+                >Guiding others through clarity</span
+              >
+            </div>
+            <div class="flex items-center p-3 bg-white rounded-lg shadow-sm">
+              <i data-lucide="cpu" class="w-5 h-5 text-depth mr-3"></i>
+              <span class="text-sm font-medium"
+                >Combining psychology & systems</span
+              >
+            </div>
+            <div class="flex items-center p-3 bg-white rounded-lg shadow-sm">
+              <i data-lucide="user" class="w-5 h-5 text-depth mr-3"></i>
+              <span class="text-sm font-medium">Living independently</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-12 border-t border-stone-800">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center"
+      >
+        <div class="mb-4 md:mb-0">
+          <span class="font-serif text-2xl text-stone-200">Yashraj.</span>
+          <p class="text-sm mt-2">
+            He does not seek a loud life. He seeks a true one.
+          </p>
+        </div>
+        <div class="flex space-x-6">
+          <a href="#" class="hover:text-white transition-colors"
+            ><i data-lucide="linkedin" class="w-5 h-5"></i
+          ></a>
+          <a href="#" class="hover:text-white transition-colors"
+            ><i data-lucide="mail" class="w-5 h-5"></i
+          ></a>
+          <a href="#" class="hover:text-white transition-colors"
+            ><i data-lucide="twitter" class="w-5 h-5"></i
+          ></a>
+        </div>
+      </div>
+      <div class="text-center mt-8 text-xs text-stone-600">
+        &copy; 2023 Biography of Yashraj. All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      // Initialize Icons
+      lucide.createIcons();
+
+      // Navbar Scroll Effect
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 20) {
+          navbar.classList.add("shadow-md");
+          navbar.classList.add("bg-stone-50/95");
+        } else {
+          navbar.classList.remove("shadow-md");
+          navbar.classList.remove("bg-stone-50/95");
+        }
+      });
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Intersection Observer for Fade-in Animation
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.1,
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target); // Only animate once
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".fade-in-section").forEach((section) => {
+        observer.observe(section);
+      });
+
+      // Smooth Scroll for Anchor Links (Polyfill for older browsers)
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          mobileMenu.classList.add("hidden"); // Close mobile menu on click
+
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vaibhav | The Steady Walker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Outfit", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+            colors: {
+              stone: {
+                50: "#fafaf9",
+                100: "#f5f5f4",
+                200: "#e7e5e4",
+                800: "#292524",
+                900: "#1c1917",
+              },
+              earth: "#8C7B6C",
+              slate: "#475569",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .fade-in-section {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        will-change: opacity, visibility;
+      }
+      .fade-in-section.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #8c7b6c;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #6d5f53;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-earth selection:text-white"
+  >
+    <!-- Navigation -->
+    <nav
+      class="fixed w-full z-50 bg-stone-50/90 backdrop-blur-md border-b border-stone-200 transition-all duration-300"
+      id="navbar"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <div class="flex-shrink-0 flex items-center">
+            <span
+              class="font-serif text-2xl font-semibold tracking-wide text-stone-900"
+              >Vaibhav.</span
+            >
+          </div>
+          <div class="hidden md:flex space-x-8">
+            <a
+              href="#about"
+              class="text-stone-600 hover:text-earth transition-colors text-sm uppercase tracking-wider font-medium"
+              >Origins</a
+            >
+            <a
+              href="#philosophy"
+              class="text-stone-600 hover:text-earth transition-colors text-sm uppercase tracking-wider font-medium"
+              >Philosophy</a
+            >
+            <a
+              href="#traits"
+              class="text-stone-600 hover:text-earth transition-colors text-sm uppercase tracking-wider font-medium"
+              >Traits</a
+            >
+            <a
+              href="#journey"
+              class="text-stone-600 hover:text-earth transition-colors text-sm uppercase tracking-wider font-medium"
+              >The Journey</a
+            >
+          </div>
+          <!-- Mobile menu button -->
+          <div class="md:hidden flex items-center">
+            <button
+              id="mobile-menu-btn"
+              class="text-stone-600 hover:text-stone-900 focus:outline-none"
+            >
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-stone-50 border-b border-stone-200"
+      >
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <a
+            href="#about"
+            class="block px-3 py-2 text-stone-600 hover:text-earth hover:bg-stone-100 rounded-md"
+            >Origins</a
+          >
+          <a
+            href="#philosophy"
+            class="block px-3 py-2 text-stone-600 hover:text-earth hover:bg-stone-100 rounded-md"
+            >Philosophy</a
+          >
+          <a
+            href="#traits"
+            class="block px-3 py-2 text-stone-600 hover:text-earth hover:bg-stone-100 rounded-md"
+            >Traits</a
+          >
+          <a
+            href="#journey"
+            class="block px-3 py-2 text-stone-600 hover:text-earth hover:bg-stone-100 rounded-md"
+            >The Journey</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+      class="relative min-h-screen flex items-center justify-center bg-stone-100 overflow-hidden"
+    >
+      <div class="absolute inset-0 z-0 opacity-10">
+        <svg
+          class="h-full w-full"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          <path d="M0 100 C 20 0 50 0 100 100 Z" fill="#8C7B6C" />
+        </svg>
+      </div>
+
+      <div
+        class="relative z-10 max-w-4xl mx-auto px-4 text-center fade-in-section is-visible"
+      >
+        <span
+          class="block text-earth font-medium tracking-[0.2em] uppercase mb-4"
+          >Maharashtra, India</span
+        >
+        <h1
+          class="font-serif text-5xl md:text-7xl font-bold text-stone-900 mb-6 leading-tight"
+        >
+          Simplicity.<br />Stability.<br />Presence.
+        </h1>
+        <p
+          class="mt-4 text-xl text-stone-600 max-w-2xl mx-auto leading-relaxed"
+        >
+          The story of a steady walker navigating life through practicality and
+          calm adaptation.
+        </p>
+        <div class="mt-10">
+          <a
+            href="#about"
+            class="inline-flex items-center justify-center px-8 py-3 border border-stone-800 text-base font-medium rounded-full text-stone-800 hover:bg-stone-800 hover:text-white transition-all duration-300"
+          >
+            Read Biography
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Origins / Early Life -->
+    <section id="about" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div class="fade-in-section">
+            <div class="relative">
+              <!-- Abstract Image Placeholder -->
+              <div
+                class="aspect-[4/5] bg-stone-200 rounded-lg overflow-hidden relative"
+              >
+                <div
+                  class="absolute inset-0 bg-stone-300 flex items-center justify-center text-stone-400"
+                >
+                  <i data-lucide="map-pin" class="w-16 h-16 opacity-50"></i>
+                </div>
+                <!-- Decorative elements -->
+                <div
+                  class="absolute -bottom-6 -right-6 w-32 h-32 bg-earth/20 rounded-full blur-2xl"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="fade-in-section">
+            <h2 class="font-serif text-4xl text-stone-900 mb-6">
+              Rooted in Discipline
+            </h2>
+            <p class="text-lg text-stone-600 mb-6 leading-relaxed">
+              Born and raised in the semi-rural landscapes of Maharashtra,
+              Vaibhav's early life was defined by the quiet rhythm of a small
+              town.
+            </p>
+            <p class="text-lg text-stone-600 mb-6 leading-relaxed">
+              His household was one where responsibility and routine took
+              precedence over emotional expression. Stability was the currency
+              of the home. Problems were solved through action, not discussion,
+              shaping him into a person who learned to manage life by
+              <span class="text-stone-900 font-semibold"
+                >adapting rather than analyzing</span
+              >.
+            </p>
+            <div class="grid grid-cols-2 gap-6 mt-8">
+              <div class="border-l-2 border-earth pl-4">
+                <h3 class="font-bold text-stone-900">Background</h3>
+                <p class="text-stone-500 text-sm">
+                  Semi-rural upbringing focused on boundaries & discipline.
+                </p>
+              </div>
+              <div class="border-l-2 border-earth pl-4">
+                <h3 class="font-bold text-stone-900">Outcome</h3>
+                <p class="text-stone-500 text-sm">
+                  Developed resilience through silence and simplicity.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personality & Philosophy -->
+    <section id="philosophy" class="py-24 bg-stone-50">
+      <div
+        class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-section"
+      >
+        <i
+          data-lucide="quote"
+          class="w-12 h-12 mx-auto text-earth mb-6 opacity-50"
+        ></i>
+        <h2
+          class="font-serif text-3xl md:text-5xl text-stone-900 leading-tight mb-8"
+        >
+          “If something is working, don’t disturb it.”
+        </h2>
+        <p class="text-xl text-stone-500 font-light mb-16">
+          The Core Philosophy
+        </p>
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8"
+      >
+        <!-- Card 1 -->
+        <div
+          class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow fade-in-section"
+        >
+          <div
+            class="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center mb-6 text-earth"
+          >
+            <i data-lucide="anchor" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-stone-900 mb-3">
+            Living in the Present
+          </h3>
+          <p class="text-stone-600">
+            Vaibhav avoids overthinking past regrets or future anxieties. He
+            navigates life day by day, blending naturally into groups and
+            avoiding unnecessary conflict.
+          </p>
+        </div>
+        <!-- Card 2 -->
+        <div
+          class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow fade-in-section"
+          style="transition-delay: 100ms"
+        >
+          <div
+            class="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center mb-6 text-earth"
+          >
+            <i data-lucide="briefcase" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-stone-900 mb-3">
+            Practical Ambition
+          </h3>
+          <p class="text-stone-600">
+            Education and career are approached step-by-step. He focuses on
+            completing requirements and staying functional, prioritizing
+            stability over high-pressure ambition.
+          </p>
+        </div>
+        <!-- Card 3 -->
+        <div
+          class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow fade-in-section"
+          style="transition-delay: 200ms"
+        >
+          <div
+            class="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center mb-6 text-earth"
+          >
+            <i data-lucide="users" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-stone-900 mb-3">
+            Social Adaptability
+          </h3>
+          <p class="text-stone-600">
+            Socially comfortable, he rarely insists on his own views. His
+            calmness comes not from deep reflection, but from simplicity and
+            emotional distance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strengths & Limitations -->
+    <section id="traits" class="py-24 bg-stone-900 text-stone-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 fade-in-section">
+          <h2 class="font-serif text-3xl text-white">The Analysis</h2>
+          <div class="h-1 w-20 bg-earth mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <!-- Strengths -->
+          <div class="fade-in-section">
+            <h3 class="text-xl font-bold text-earth mb-6 flex items-center">
+              <i data-lucide="check-circle" class="w-5 h-5 mr-2"></i> Strengths
+            </h3>
+            <ul class="space-y-4">
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-600 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-300"
+                  >Emotionally non-reactive and calm under pressure.</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-600 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-300"
+                  >Socially adaptable; blends into environments easily.</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-600 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-300"
+                  >Practical, reliable, and keeps a low ego expression.</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-600 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-300"
+                  >Capable of living contentedly with minimal drama.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Limitations -->
+          <div class="fade-in-section">
+            <h3 class="text-xl font-bold text-stone-400 mb-6 flex items-center">
+              <i data-lucide="alert-circle" class="w-5 h-5 mr-2"></i> Areas for
+              Growth
+            </h3>
+            <ul class="space-y-4">
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-700 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-400"
+                  >Tendency to avoid emotional responsibility.</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-700 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-400"
+                  >Loyalty is often comfort-based rather than
+                  principle-based.</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-700 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-400"
+                  >Limited introspection; growth usually requires external
+                  pressure.</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span
+                  class="w-2 h-2 mt-2 bg-stone-700 rounded-full mr-4"
+                ></span>
+                <span class="text-stone-400"
+                  >Struggles with difficult conversations and
+                  confrontation.</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current Phase & Future -->
+    <section id="journey" class="py-24 bg-white relative overflow-hidden">
+      <!-- Decor -->
+      <div
+        class="absolute top-0 right-0 w-64 h-64 bg-stone-100 rounded-bl-full -z-10"
+      ></div>
+
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="fade-in-section">
+          <h2 class="font-serif text-4xl text-stone-900 mb-8">
+            The Current Phase
+          </h2>
+          <p class="text-lg text-stone-600 mb-6">
+            Vaibhav is currently standing at a subtle but significant crossroad
+            in his early 20s. He has started noticing gaps in his growth,
+            recognizing that comfort alone may not sustain him in the long term.
+          </p>
+          <p class="text-lg text-stone-600 mb-12">
+            He is beginning to seek improvement, guidance, and structure. This
+            marks the first conscious turning point in his life—where awareness
+            is emerging, even if slowly.
+          </p>
+        </div>
+
+        <div
+          class="bg-stone-50 border border-stone-200 rounded-2xl p-8 fade-in-section"
+        >
+          <h3 class="font-serif text-2xl text-stone-900 mb-4">
+            Future Potential
+          </h3>
+          <p class="text-stone-600 mb-6">
+            His growth will not be an overnight transformation, but an organic
+            evolution. By staying on this path of awareness, Vaibhav has the
+            potential to:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex items-center p-3 bg-white rounded-lg shadow-sm">
+              <i
+                data-lucide="arrow-up-right"
+                class="w-5 h-5 text-earth mr-3"
+              ></i>
+              <span class="text-sm font-medium">Build a stable life</span>
+            </div>
+            <div class="flex items-center p-3 bg-white rounded-lg shadow-sm">
+              <i data-lucide="heart" class="w-5 h-5 text-earth mr-3"></i>
+              <span class="text-sm font-medium"
+                >Become emotionally present</span
+              >
+            </div>
+            <div class="flex items-center p-3 bg-white rounded-lg shadow-sm">
+              <i data-lucide="shield" class="w-5 h-5 text-earth mr-3"></i>
+              <span class="text-sm font-medium">Develop deep maturity</span>
+            </div>
+            <div class="flex items-center p-3 bg-white rounded-lg shadow-sm">
+              <i data-lucide="check-square" class="w-5 h-5 text-earth mr-3"></i>
+              <span class="text-sm font-medium">Learn true accountability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-12 border-t border-stone-800">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center"
+      >
+        <div class="mb-4 md:mb-0">
+          <span class="font-serif text-2xl text-stone-200">Vaibhav.</span>
+          <p class="text-sm mt-2">Adjust. Move Forward. Stay Calm.</p>
+        </div>
+        <div class="flex space-x-6">
+          <a href="#" class="hover:text-white transition-colors"
+            ><i data-lucide="linkedin" class="w-5 h-5"></i
+          ></a>
+          <a href="#" class="hover:text-white transition-colors"
+            ><i data-lucide="mail" class="w-5 h-5"></i
+          ></a>
+          <a href="#" class="hover:text-white transition-colors"
+            ><i data-lucide="instagram" class="w-5 h-5"></i
+          ></a>
+        </div>
+      </div>
+      <div class="text-center mt-8 text-xs text-stone-600">
+        &copy; 2023 Biography of Vaibhav. All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      // Initialize Icons
+      lucide.createIcons();
+
+      // Navbar Scroll Effect
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 20) {
+          navbar.classList.add("shadow-md");
+          navbar.classList.add("bg-stone-50/95");
+        } else {
+          navbar.classList.remove("shadow-md");
+          navbar.classList.remove("bg-stone-50/95");
+        }
+      });
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Intersection Observer for Fade-in Animation
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.1,
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target); // Only animate once
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".fade-in-section").forEach((section) => {
+        observer.observe(section);
+      });
+
+      // Smooth Scroll for Anchor Links (Polyfill for older browsers)
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          mobileMenu.classList.add("hidden"); // Close mobile menu on click
+
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
